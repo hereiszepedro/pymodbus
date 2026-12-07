@@ -1,0 +1,14 @@
+#!/bin/bash
+
+pylint_import=$(cat << PYTHON
+import sys
+import pkg_resources
+
+__requires__ = "pylint"
+sys.exit(
+    pkg_resources.load_entry_point("pylint", "console_scripts", "pylint")()
+)
+PYTHON
+)
+
+python3.15 -c "$pylint_import" 
